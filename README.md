@@ -1,15 +1,19 @@
-# Sai Charan Teja Kavuri
+# Sai Charan K — Premium 3D Developer Portfolio
 
-Personal portfolio featuring NexCart, Hospital ETA, and Saisri Industries, with an interactive particle portrait and certificate previews.
+React, Vite, Three.js, React Three Fiber and Framer Motion. Includes the five certificate cover previews, downloadable resume, and original project URLs.
 
-## Local development
-
-The site uses static HTML, CSS, and JavaScript. No build step is required. Run `python3 -m http.server 3000` from the repository root and open `http://localhost:3000`.
+## Development
+```sh
+npm ci
+npm run dev
+```
 
 ## GitHub Pages
+```sh
+npm ci
+npm run build -- --outDir docs
+```
 
-The site is served from the repository root. The empty `.nojekyll` file keeps the static assets intact. All local asset URLs are relative to the site URL.
+The `docs/` folder is the prebuilt public website; enable GitHub Pages in repository Settings → Pages → Deploy from a branch → select the branch and `/docs`. Commit the regenerated docs folder after changes. Relative Vite asset paths support project subdirectory URLs. No account credentials are included. 
 
-## Fonts
-
-Archivo and JetBrains Mono are included under the SIL Open Font License. See the license files in `fonts/`.
+The contact form requires a verified Formspree endpoint configured as `VITE_FORMSPREE_ENDPOINT` before rebuilding. Without it, it does not falsely claim delivery. Project illustrations are labeled as concepts, not screenshots. Certificate assessment sheets are excluded.
