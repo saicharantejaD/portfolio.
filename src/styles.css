@@ -9,3 +9,21 @@
 @media(max-width:900px){.navigation{gap:9px}.nav-cta{padding:10px 12px;margin-left:0}}
 @media(max-width:560px){.cert-grid{grid-template-columns:1fr;gap:15px}.cert-content{padding:20px}}
 .brand-symbol{display:flex;align-items:center;justify-content:center;gap:0}.sculpture-fallback{animation:fallback-float 5s ease-in-out infinite}.orbit-one{animation:orbit-one 9s ease-in-out infinite;box-shadow:inset 0 2px 5px #fff,0 5px 20px #66b9d124}.orbit-two{animation:orbit-two 12s ease-in-out infinite;box-shadow:inset 0 2px 4px #fff,0 7px 20px #7a9dae22}.fallback-crystal{position:absolute;width:24px;height:24px;transform:rotate(45deg);background:linear-gradient(135deg,#effcff,#7cd3e3 48%,#cfe9f6 51%,#8facbf);box-shadow:0 8px 18px #8cbbcc38;border-radius:3px;animation:crystal-float 4s ease-in-out infinite}.crystal-0{left:17%;top:29%}.crystal-1{right:19%;top:24%;animation-delay:-1s;width:16px;height:16px}.crystal-2{right:17%;bottom:31%;animation-delay:-2.2s}.crystal-3{left:24%;bottom:21%;animation-delay:-1.6s;width:14px;height:14px}.crystal-4{right:37%;top:15%;animation-delay:-3s;width:11px;height:11px}@keyframes fallback-float{50%{transform:translateY(-10px)}}@keyframes orbit-one{50%{transform:rotate(-24deg) scaleY(.85)}}@keyframes orbit-two{50%{transform:rotate(63deg) scaleY(1.13)}}@keyframes crystal-float{50%{transform:translateY(-12px) rotate(100deg)}}
+
+/* Lightweight hero and resilient scrolling: no WebGL until requested. */
+.sculpture-image{height:100%;width:100%;position:relative;isolation:isolate}
+.sculpture-tilt{height:100%;width:100%;transform:perspective(850px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .24s ease-out}
+.sculpture-webgl{position:absolute;inset:0;z-index:1;touch-action:pan-y;pointer-events:auto}
+.sculpture-webgl canvas{width:100%;height:100%;display:block}
+.sculpture-halo{filter:none;animation:none}
+.sculpture-paused .sculpture-fallback,.sculpture-paused .fallback-orbit,.sculpture-paused .fallback-crystal{animation-play-state:paused}
+.sculpture-controls{position:absolute;bottom:6%;left:0;right:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.sculpture-mode{pointer-events:auto;font:inherit;font-size:11px;font-weight:700;color:#407084;background:#ffffffca;border:1px solid #c6e5eb;border-radius:45px;padding:10px 15px;transition:background .2s}
+.sculpture-mode:hover{background:#e0f7fa}.sculpture-notice{font-size:11px;color:#64748b}
+.reveal-on-scroll{opacity:1}
+.reveal-in{animation:gentle-reveal .42s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--reveal-delay,0s)}
+@keyframes gentle-reveal{from{opacity:.78;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.availability-pulse{animation:none}
+@media(max-width:800px){.header,.navigation{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}.sculpture-controls{bottom:0}.hero-art{overflow:visible}.sculpture-fallback{animation-duration:8s}}
+@media(max-width:560px){.fallback-crystal{animation-duration:7s}.orbit-one,.orbit-two{animation-duration:14s}.sculpture-controls{bottom:0}}
+@media(prefers-reduced-motion:reduce){.sculpture-tilt{transform:none}.reveal-in,.sculpture-fallback,.fallback-crystal,.fallback-orbit{animation:none!important}}
